@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สินค้าทั้งหมด - VibeXd</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Mali:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 🎨 การกำหนดตัวแปรสีหลัก (Color Variables) */
+        :root {
+            --primary-color: #6a0dad;      /* ม่วงเข้ม - ฐานสีหลัก */
+            --secondary-color: #ff69b4;    /* ชมพู Shocking Pink - น่ารัก/โดดเด่น */
+            --accent-color: #00ffff;       /* ฟ้า Cyan - สวยงาม/ไซเบอร์ (ไฟ RGB) */
+            --background-dark: #121212;    /* พื้นหลังเข้ม - เท่ */
+            --text-light: #f4f4f4;         /* สีข้อความสว่าง */
+            --card-bg: #222222;            /* พื้นหลัง Card */
+            --input-bg: #333333;           /* พื้นหลังสำหรับ Input/Filter */
+        }
+
+        /* 💻 การตั้งค่าพื้นฐาน */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header (สไตล์เดิมจาก index.html) --- */
+        .header {
+            background-color: var(--primary-color);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .logo {
+            font-family: 'Mali', cursive;
+            font-size: 2.8em;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-shadow: 2px 2px var(--secondary-color), 0 0 10px var(--accent-color);
+        }
+
+        .nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 1.1em;
+            transition: color 0.3s, border-bottom 0.3s;
+            padding-bottom: 5px;
+        }
+
+        .nav a:hover, .nav a.active {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        /* --- 1. ส่วนหลักของหน้าสินค้า (Main Container) --- */
+        .main-container {
+            display: flex;
+            padding: 40px 5%;
+            gap: 30px;
+        }
+
+        /* --- 2. ส่วนฟิลเตอร์ด้านซ้าย (Sidebar Filter) --- */
+        .sidebar-filter {
+            width: 280px;
+            flex-shrink: 0;
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            border-left: 4px solid var(--accent-color);
+            height: fit-content; /* จำกัดความสูงตามเนื้อหา */
+        }
+
+        .sidebar-filter h3 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            margin-bottom: 25px;
+            border-bottom: 2px dashed var(--primary-color);
+            padding-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .filter-group {
+            margin-bottom: 30px;
+        }
+
+        .filter-group h4 {
+            display: block;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: color 0.2s;
+            font-family: 'Mali', cursive;
+        }
+        
+        .filter-group label:hover {
+            color: var(--secondary-color);
+        }
+
+        .filter-group input[type="checkbox"] {
+            margin-right: 10px;
+            accent-color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+        
+        /* --- 3. ส่วนแสดงสินค้า (Product Content) --- */
+        .product-content {
+            flex-grow: 1;
+        }
+
+        .product-content h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            color: var(--accent-color);
+            text-shadow: 2px 2px var(--primary-color);
+        }
+        
+        /* Dropdown สำหรับเรียงสินค้า */
+        .sort-options {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        
+        .sort-options select {
+            padding: 8px;
+            border-radius: 5px;
+            background-color: var(--input-bg);
+            color: var(--text-light);
+            border: 1px solid var(--primary-color);
+            font-family: 'Chakra Petch', sans-serif;
+            cursor: pointer;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- Card สินค้า (Product Card) --- */
+        .product-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid var(--primary-color);
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.7), 0 0 18px var(--secondary-color);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px; /* กำหนดความสูงคงที่ */
+            object-fit: cover; /* ครอบตัดรูปให้พอดี */
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 3px solid var(--accent-color);
+        }
+
+        .product-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+            font-size: 1.4em;
+        }
+        
+        .product-card .category {
+            font-family: 'Mali', cursive;
+            font-size: 0.9em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .product-card .price {
+            font-size: 1.6em;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            background-color: var(--secondary-color);
+            color: var(--background-dark);
+            padding: 10px 25px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--accent-color);
+            transform: scale(1.05);
+            color: var(--background-dark);
+        }
+
+        /* --- 4. ส่วนท้าย (Footer - สไตล์เดิม) --- */
+        .footer {
+            background-color: var(--primary-color);
+            padding: 30px 5%;
+            text-align: center;
+            border-top: 5px solid var(--secondary-color);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            font-size: 1em;
+            margin: 5px 0;
+        }
+        
+        .footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 900px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar-filter {
+                width: 100%;
+                margin-bottom: 20px;
+                border-left: none;
+                border-bottom: 4px solid var(--accent-color);
+            }
+        }
+        @media (max-width: 600px) {
+            .product-content h1 {
+                font-size: 2.5em;
+            }
+            .header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">VibeXd</div>
+        <nav class="nav">
+            <a href="index.html">หน้าแรก</a>
+            <a href="#" class="active">สินค้าทั้งหมด</a>
+            <a href="#">โปรโมชั่น</a>
+            <a href="#">ติดต่อเรา</a>
+            <a href="#">ตะกร้า (0)</a>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        
+        <aside class="sidebar-filter">
+            <h3>กรองสินค้า 🔍</h3>
+            
+            <div class="filter-group">
+                <h4>หมวดหมู่ 🏷️</h4>
+                <label><input type="checkbox" name="category" value="keyboard"> คีย์บอร์ด</label>
+                <label><input type="checkbox" name="category" value="mouse"> เมาส์</label>
+                <label><input type="checkbox" name="category" value="headset"> หูฟัง</label>
+                <label><input type="checkbox" name="category" value="monitor"> จอภาพ</label>
+                <label><input type="checkbox" name="category" value="accessories"> อุปกรณ์เสริม</label>
+            </div>
+            
+            <div class="filter-group">
+                <h4>สีที่ชอบ 💖</h4>
+                <label><input type="checkbox" name="color" value="pink"> ชมพู (น่ารัก)</label>
+                <label><input type="checkbox" name="color" value="black"> ดำ (เท่)</label>
+                <label><input type="checkbox" name="color" value="white"> ขาว (สวยงาม)</label>
+                <label><input type="checkbox" name="color" value="rgb"> RGB (จัดเต็ม)</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>ช่วงราคา 💰</h4>
+                <label><input type="checkbox" name="price" value="low"> ต่ำกว่า 3,000 บาท</label>
+                <label><input type="checkbox" name="price" value="mid"> 3,000 - 8,000 บาท</label>
+                <label><input type="checkbox" name="price" value="high"> 8,000 บาทขึ้นไป</label>
+            </div>
+            
+        </aside>
+
+        <main class="product-content">
+            <h1>🖱️ อุปกรณ์ทั้งหมดสำหรับชาว VibeXd</h1>
+            
+            <div class="sort-options">
+                <label for="sort">เรียงตาม:</label>
+                <select id="sort" name="sort">
+                    <option value="newest">มาใหม่ล่าสุด</option>
+                    <option value="price_asc">ราคา: น้อยไปมาก</option>
+                    <option value="price_desc">ราคา: มากไปน้อย</option>
+                    <option value="popular">ยอดนิยม</option>
+                </select>
+            </div>
+            
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <img src="placeholder-keyboard-pro.jpg" alt="Mechanical Keyboard Pro">
+                    <span class="category">คีย์บอร์ด</span>
+                    <h3>VibeX Mechanical Pro (Black/Cyan)</h3>
+                    <div class="price">7,200 บาท</div>
+                    <button class="add-to-cart">หยิบใส่ตะกร้า</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="placeholder-mouse-pink.jpg" alt="Pink Gaming Mouse">
+                    <span class="category">เมาส์</span>
+                    <h3>เมาส์ VibeX Cute Bunny Wireless</h3>
+                    <div class="price">2,550 บาท</div>
+                    <button class="add-to-cart">หยิบใส่ตะกร้า</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="placeholder-headset-purple.jpg" alt="Purple Gaming Headset">
+                    <span class="category">หูฟัง</span>
+                    <h3>หูฟัง VibeX Space Purple RGB</h3>
+                    <div class="price">4,100 บาท</div>
+                    <button class="add-to-cart">หยิบใส่ตะกร้า</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="placeholder-monitor-curved.jpg" alt="Curved Monitor">
+                    <span class="category">จอภาพ</span>
+                    <h3>จอโค้ง VibeX 32" Curved QHD</h3>
+                    <div class="price">15,900 บาท</div>
+                    <button class="add-to-cart">หยิบใส่ตะกร้า</button>
+                </div>
+                
+                <div class="product-card">
+                    <img src="placeholder-mousepad-pastel.jpg" alt="Pastel Mousepad">
+                    <span class="category">อุปกรณ์เสริม</span>
+                    <h3>แผ่นรองเมาส์ VibeX Pastel Cloud</h3>
+                    <div class="price">890 บาท</div>
+                    <button class="add-to-cart">หยิบใส่ตะกร้า</button>
+                </div>
+                
+                <div class="product-card">
+                    <img src="placeholder-webcam-stream.jpg" alt="Streaming Webcam">
+                    <span class="category">อุปกรณ์เสริม</span>
+                    <h3>Webcam VibeX 4K Streamer</h3>
+                    <div class="price">3,500 บาท</div>
+                    <button class="add-to-cart">หยิบใส่ตะกร้า</button>
+                </div>
+                
+                <div class="product-card">
+                    <img src="placeholder-controller-rgb.jpg" alt="RGB Controller">
+                    <span class="category">อุปกรณ์เสริม</span>
+                    <h3>Controller VibeX RGB Grip</h3>
+                    <div class="price">1,990 บาท</div>
+                    <button class="add-to-cart">หยิบใส่ตะกร้า</button>
+                </div>
+                
+                <div class="product-card">
+                    <img src="placeholder-headset-budget.jpg" alt="Budget Headset">
+                    <span class="category">หูฟัง</span>
+                    <h3>VibeX Headset Lite (White)</h3>
+                    <div class="price">1,590 บาท</div>
+                    <button class="add-to-cart">หยิบใส่ตะกร้า</button>
+                </div>
+                
+            </div>
+            
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>VibeXd - The Ultimate Gaming & Computer Gear.</p>
+        <p>ติดต่อเรา: <a href="mailto:contact@vibexd.com">contact@vibexd.com</a> | Line ID: @VibeXd</p>
+        <p>&copy; 2025 VibeXd. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeXd - สุดยอดอุปกรณ์คอมพิวเตอร์และเกมมิ่ง</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Mali:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 🎨 การกำหนดตัวแปรสีหลัก (Color Variables) */
+        :root {
+            --primary-color: #6a0dad;      /* ม่วงเข้ม - ฐานสีหลัก */
+            --secondary-color: #ff69b4;    /* ชมพู Shocking Pink - น่ารัก/โดดเด่น */
+            --accent-color: #00ffff;       /* ฟ้า Cyan - สวยงาม/ไซเบอร์ (ไฟ RGB) */
+            --background-dark: #121212;    /* พื้นหลังเข้ม - เท่ */
+            --text-light: #f4f4f4;         /* สีข้อความสว่าง */
+            --card-bg: #222222;            /* พื้นหลัง Card */
+        }
+
+        /* 💻 การตั้งค่าพื้นฐาน */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden; /* ป้องกัน Scrollbar แนวนอน */
+        }
+
+        /* --- 1. ส่วนหัว (Header) --- */
+        .header {
+            background-color: var(--primary-color);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid var(--secondary-color);
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Mali', cursive;
+            font-size: 2.8em;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-shadow: 2px 2px var(--secondary-color), 0 0 10px var(--accent-color);
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        .nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 1.1em;
+            transition: color 0.3s, border-bottom 0.3s;
+            padding-bottom: 5px;
+        }
+
+        .nav a:hover, .nav a.active {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        /* --- 2. ส่วน Hero (แบนเนอร์หลัก) --- */
+        .hero {
+            /* พื้นหลัง Gradient ผสมผสานความเท่และไซเบอร์ */
+            background: linear-gradient(135deg, var(--background-dark) 5%, #2c083b 60%, var(--primary-color) 100%);
+            padding: 100px 5%;
+            text-align: center;
+            border-bottom: 8px solid var(--accent-color); /* เส้นขอบ Cyber */
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4.5em;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+            text-shadow: 4px 4px var(--primary-color), 0 0 15px var(--secondary-color);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.6em;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-family: 'Mali', cursive; /* น่ารัก */
+        }
+
+        .cta-button {
+            background-color: var(--accent-color);
+            color: var(--background-dark);
+            padding: 15px 40px;
+            text-decoration: none;
+            font-size: 1.4em;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+            border: none;
+            box-shadow: 0 0 20px var(--accent-color); /* Glow Effect */
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            transform: scale(1.1);
+            box-shadow: 0 0 25px var(--secondary-color);
+        }
+
+        /* --- 3. ส่วนสินค้าเด่น (Featured Products) --- */
+        .featured-products {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3em;
+            margin-bottom: 50px;
+            color: var(--accent-color);
+            border-bottom: 4px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+            text-shadow: 1px 1px var(--primary-color);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+            transition: transform 0.4s, box-shadow 0.4s;
+            border: 2px solid var(--primary-color);
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.9), 0 0 20px var(--secondary-color);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 3px solid var(--accent-color);
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+            font-size: 1.4em;
+        }
+        
+        .product-card p {
+            font-family: 'Mali', cursive;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .product-card .price {
+            font-size: 1.8em;
+            color: var(--accent-color);
+            font-weight: 700;
+            display: block;
+        }
+        
+        /* --- 4. ส่วนคุณสมบัติเด่น (Features) --- */
+        .features {
+            background-color: #1f1f1f; /* สีเทาเข้มเล็กน้อย */
+            padding: 60px 5%;
+            text-align: center;
+            border-top: 1px dashed var(--secondary-color);
+        }
+        
+        .feature-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .feature-item {
+            flex-basis: 30%;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: var(--card-bg);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .feature-item h4 {
+            color: var(--secondary-color);
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .feature-item span { /* สำหรับ Icon หรือ Emoji */
+            font-size: 2.5em;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* --- 5. ส่วนท้าย (Footer) --- */
+        .footer {
+            background-color: var(--primary-color);
+            padding: 30px 5%;
+            text-align: center;
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        .footer p {
+            font-size: 1em;
+            margin: 5px 0;
+        }
+        
+        .footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Media Queries สำหรับ Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .nav {
+                margin-top: 10px;
+            }
+            
+            .nav a {
+                margin: 0 10px;
+                display: inline-block;
+            }
+            
+            .hero h1 {
+                font-size: 3em;
+            }
+            
+            .hero p {
+                font-size: 1.2em;
+            }
+            
+            .section-title {
+                font-size: 2.5em;
+            }
+            
+            .feature-grid {
+                flex-direction: column;
+            }
+            
+            .feature-item {
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">VibeXd</div>
+        <nav class="nav">
+            <a href="#" class="active">หน้าแรก</a>
+            <a href="products.html">สินค้าทั้งหมด</a>
+            <a href="#">โปรโมชั่น</a>
+            <a href="#">ติดต่อเรา</a>
+            <a href="#">ตะกร้า (0)</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>LEVEL UP YOUR GEAR!</h1>
+        <p>ยกระดับการเล่นเกมและการทำงานของคุณด้วยอุปกรณ์พรีเมียม <br> สวยงาม น่ารัก และเท่ ครบทุกสไตล์ที่คุณต้องการ</p>
+        <a href="#featured" class="cta-button">ช้อปสินค้ามาใหม่ 🔥</a>
+    </section>
+
+    <section class="featured-products" id="featured">
+        <h2 class="section-title">✨ สินค้าสุดปังประจำสัปดาห์</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <img src="placeholder-keyboard-cyber.jpg" alt="Mechanical Keyboard">
+                <h3>VibeX K-9000 Cyber Edition</h3>
+                <p>คีย์บอร์ด Mechanical Full-size โทนดำ-ฟ้า เท่ล้ำยุค</p>
+                <div class="price">5,990 บาท</div>
+            </div>
+
+            <div class="product-card">
+                <img src="placeholder-mouse-pastel.jpg" alt="Pastel Gaming Mouse">
+                <h3>เมาส์ VibeX Pastel Pink Wireless</h3>
+                <p>เมาส์น้ำหนักเบา สีชมพูพาสเทล น่ารักเกินต้านมือโปร</p>
+                <div class="price">2,490 บาท</div>
+            </div>
+
+            <div class="product-card">
+                <img src="placeholder-headset-rgb.jpg" alt="RGB Gaming Headset">
+                <h3>หูฟัง VibeX Chroma 7.1</h3>
+                <p>เสียงคมชัด พร้อมไฟ RGB Dynamic สวยทุกมุมมอง</p>
+                <div class="price">4,150 บาท</div>
+            </div>
+            
+            <div class="product-card">
+                <img src="placeholder-monitor-ultra.jpg" alt="Ultrawide Monitor">
+                <h3>จอ Monitor VibeX Ultrawide Pro</h3>
+                <p>จอโค้ง Ultrawide 165Hz ให้มุมมองที่กว้างสุดขีด</p>
+                <div class="price">22,900 บาท</div>
+            </div>
+        </div>
+        
+        <a href="products.html" class="cta-button" style="margin-top: 50px; background-color: var(--primary-color); border: 2px solid var(--accent-color);">ดูสินค้าทั้งหมด 🛍️</a>
+    </section>
+    
+    <section class="features">
+        <h2 class="section-title" style="margin-bottom: 40px;">👍 ทำไมต้อง VibeXd?</h2>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <span>💖</span>
+                <h4>สไตล์ไม่ซ้ำใคร</h4>
+                <p>คัดเลือกอุปกรณ์ที่ผสมผสานความเท่ของเกมมิ่งและความน่ารักทันสมัยเข้าด้วยกัน</p>
+            </div>
+            <div class="feature-item">
+                <span>⚡</span>
+                <h4>คุณภาพระดับเทพ</h4>
+                <p>สินค้าทุกชิ้นรับประกันประสิทธิภาพและความทนทาน เพื่อการใช้งานที่ยาวนาน</p>
+            </div>
+            <div class="feature-item">
+                <span>🔒</span>
+                <h4>รับประกันความสบายใจ</h4>
+                <p>บริการหลังการขายที่เป็นมิตร พร้อมการรับประกันสินค้าเปลี่ยน/คืนภายใน 14 วัน</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>VibeXd - The Ultimate Gaming & Computer Gear.</p>
+        <p>ติดต่อเรา: <a href="mailto:contact@vibexd.com">contact@vibexd.com</a> | Line ID: @VibeXd</p>
+        <p>&copy; 2025 VibeXd. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

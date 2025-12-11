@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตะกร้าสินค้า - VibeXd</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Mali:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 🎨 การกำหนดตัวแปรสีหลัก */
+        :root {
+            --primary-color: #6a0dad;      /* ม่วงเข้ม - ฐานสีหลัก */
+            --secondary-color: #ff69b4;    /* ชมพู Shocking Pink - น่ารัก/โดดเด่น */
+            --accent-color: #00ffff;       /* ฟ้า Cyan - สวยงาม/ไซเบอร์ (ไฟ RGB) */
+            --background-dark: #121212;    /* พื้นหลังเข้ม - เท่ */
+            --text-light: #f4f4f4;         /* สีข้อความสว่าง */
+            --card-bg: #222222;            /* พื้นหลัง Card */
+            --highlight-red: #ff4500;      /* สีแดงสำหรับส่วนลด/ลบสินค้า */
+        }
+
+        /* 💻 การตั้งค่าพื้นฐาน */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header (สไตล์เดิม) --- */
+        .header {
+            background-color: var(--primary-color);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .logo {
+            font-family: 'Mali', cursive;
+            font-size: 2.8em;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-shadow: 2px 2px var(--secondary-color);
+        }
+
+        .nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 1.1em;
+            transition: color 0.3s, border-bottom 0.3s;
+            padding-bottom: 5px;
+        }
+
+        .nav a:hover, .nav a.active {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        /* --- 1. ส่วนเนื้อหาหลักตะกร้า (Cart Container) --- */
+        .cart-container {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .cart-container h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px var(--primary-color);
+            text-align: center;
+        }
+        
+        /* --- 2. Grid ตะกร้าสินค้าและสรุปราคา --- */
+        .cart-grid {
+            display: grid;
+            grid-template-columns: 3fr 1fr; /* รายการสินค้า 3 ส่วน, สรุปราคา 1 ส่วน */
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        /* --- 3. รายการสินค้า (Cart Items) --- */
+        .cart-items {
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed var(--card-bg);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-image img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--accent-color);
+            margin-right: 15px;
+        }
+        
+        .item-details {
+            flex-grow: 1;
+        }
+        
+        .item-details h3 {
+            color: var(--accent-color);
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+        
+        .item-details p {
+            font-size: 0.9em;
+            color: #aaa;
+            font-family: 'Mali', cursive;
+        }
+        
+        .item-quantity input {
+            width: 60px;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid var(--primary-color);
+            background-color: var(--card-bg);
+            color: var(--text-light);
+            text-align: center;
+            margin: 0 15px;
+        }
+        
+        .item-price {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--secondary-color);
+            width: 120px;
+            text-align: right;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--highlight-red);
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: color 0.2s;
+            margin-left: 15px;
+        }
+        
+        .remove-item:hover {
+            color: var(--text-light);
+            transform: scale(1.1);
+        }
+        
+        /* --- 4. สรุปราคา (Cart Summary) --- */
+        .cart-summary {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border: 3px solid var(--accent-color);
+            height: fit-content;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+        }
+        
+        .cart-summary h2 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            border-bottom: 1px dashed var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .summary-row.total {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--secondary-color);
+            border-top: 2px solid var(--secondary-color);
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+        
+        .checkout-button {
+            display: block;
+            width: 100%;
+            background-color: var(--secondary-color);
+            color: var(--background-dark);
+            padding: 15px;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            text-align: center;
+            margin-top: 20px;
+            box-shadow: 0 0 10px var(--secondary-color);
+        }
+
+        .checkout-button:hover {
+            background-color: var(--accent-color);
+            transform: scale(1.03);
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        /* --- 5. ส่วนท้าย (Footer - สไตล์เดิม) --- */
+        .footer {
+            background-color: var(--primary-color);
+            padding: 30px 5%;
+            text-align: center;
+            border-top: 5px solid var(--secondary-color);
+            margin-top: 60px;
+        }
+
+        .footer p {
+            font-size: 1em;
+            margin: 5px 0;
+        }
+        
+        .footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .cart-grid {
+                grid-template-columns: 1fr;
+            }
+            .cart-summary {
+                order: -1; /* ให้สรุปราคาขึ้นไปอยู่ด้านบนในมือถือ */
+            }
+        }
+        @media (max-width: 600px) {
+            .cart-container h1 {
+                font-size: 2.5em;
+            }
+            .cart-item {
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+            .item-image {
+                margin-bottom: 10px;
+            }
+            .item-details {
+                flex-basis: 100%;
+                margin-bottom: 10px;
+            }
+            .item-quantity, .item-price, .remove-item {
+                margin: 0;
+            }
+            .item-price {
+                text-align: left;
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">VibeXd</div>
+        <nav class="nav">
+            <a href="index.html">หน้าแรก</a>
+            <a href="products.html">สินค้าทั้งหมด</a>
+            <a href="promotions.html">โปรโมชั่น</a>
+            <a href="contact.html">ติดต่อเรา</a>
+            <a href="#" class="active">ตะกร้า (2)</a>
+        </nav>
+    </header>
+
+    <div class="cart-container">
+        <h1>🛒 ตะกร้าสินค้าของคุณ</h1>
+
+        <div class="cart-grid">
+            
+            <section class="cart-items">
+                
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="placeholder-keyboard-pro.jpg" alt="Mechanical Keyboard Pro">
+                    </div>
+                    <div class="item-details">
+                        <h3>VibeX Mechanical Pro (Black/Cyan)</h3>
+                        <p>คีย์บอร์ด | สี: ดำ/ฟ้า</p>
+                    </div>
+                    <div class="item-quantity">
+                        <label>จำนวน:</label>
+                        <input type="number" value="1" min="1">
+                    </div>
+                    <div class="item-price">7,200 บาท</div>
+                    <button class="remove-item">❌</button>
+                </div>
+                
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="placeholder-mouse-pink.jpg" alt="Pink Gaming Mouse">
+                    </div>
+                    <div class="item-details">
+                        <h3>เมาส์ VibeX Cute Bunny Wireless</h3>
+                        <p>เมาส์ | สี: ชมพู</p>
+                    </div>
+                    <div class="item-quantity">
+                        <label>จำนวน:</label>
+                        <input type="number" value="1" min="1">
+                    </div>
+                    <div class="item-price">2,550 บาท</div>
+                    <button class="remove-item">❌</button>
+                </div>
+
+                </section>
+
+            <aside class="cart-summary">
+                <h2>สรุปยอดชำระ</h2>
+                
+                <div class="summary-row">
+                    <span>ยอดรวมสินค้า:</span>
+                    <span>9,750 บาท</span> </div>
+                
+                <div class="summary-row">
+                    <span>ค่าจัดส่ง:</span>
+                    <span>ฟรี!</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>ส่วนลด (ถ้ามี):</span>
+                    <span style="color: var(--highlight-red);">- 0 บาท</span>
+                </div>
+                
+                <div class="summary-row total">
+                    <span>รวมทั้งสิ้น:</span>
+                    <span>9,750 บาท</span>
+                </div>
+                
+                <a href="#" class="checkout-button">ดำเนินการชำระเงินต่อ 💰</a>
+                
+            </aside>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>VibeXd - The Ultimate Gaming & Computer Gear.</p>
+        <p>ติดต่อเรา: <a href="mailto:contact@vibexd.com">contact@vibexd.com</a> | Line ID: @VibeXd</p>
+        <p>&copy; 2025 VibeXd. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

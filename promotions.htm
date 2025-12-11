@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรโมชั่นสุดพิเศษ - VibeXd</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Mali:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 🎨 การกำหนดตัวแปรสีหลัก */
+        :root {
+            --primary-color: #6a0dad;      /* ม่วงเข้ม - ฐานสีหลัก */
+            --secondary-color: #ff69b4;    /* ชมพู Shocking Pink - น่ารัก/โดดเด่น */
+            --accent-color: #00ffff;       /* ฟ้า Cyan - สวยงาม/ไซเบอร์ (ไฟ RGB) */
+            --background-dark: #121212;    /* พื้นหลังเข้ม - เท่ */
+            --text-light: #f4f4f4;         /* สีข้อความสว่าง */
+            --card-bg: #222222;            /* พื้นหลัง Card */
+            --highlight-red: #ff4500;      /* สีแดงสำหรับส่วนลด */
+        }
+
+        /* 💻 การตั้งค่าพื้นฐาน */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header (สไตล์เดิม) --- */
+        .header {
+            background-color: var(--primary-color);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .logo {
+            font-family: 'Mali', cursive;
+            font-size: 2.8em;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-shadow: 2px 2px var(--secondary-color);
+        }
+
+        .nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 1.1em;
+            transition: color 0.3s, border-bottom 0.3s;
+            padding-bottom: 5px;
+        }
+
+        .nav a:hover, .nav a.active {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        /* --- 1. ส่วน Hero สำหรับโปรโมชั่น --- */
+        .promo-hero {
+            /* ใช้สีที่ดูตื่นเต้นและโดดเด่น */
+            background: linear-gradient(45deg, #1f0530, var(--primary-color), #3c0c5a);
+            padding: 80px 5%;
+            text-align: center;
+            border-bottom: 5px solid var(--highlight-red); /* เส้นขอบสีแดงเน้นส่วนลด */
+        }
+        
+        .promo-hero h1 {
+            font-size: 4em;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+            text-shadow: 3px 3px var(--highlight-red), 0 0 10px var(--accent-color);
+        }
+        
+        .promo-hero p {
+            font-size: 1.5em;
+            color: var(--text-light);
+            font-family: 'Mali', cursive;
+            margin-bottom: 30px;
+        }
+
+        /* --- 2. ส่วนรายการโปรโมชั่น --- */
+        .promotions-list {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 3em;
+            margin-bottom: 50px;
+            color: var(--accent-color);
+            border-bottom: 4px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        /* สไตล์ Card โปรโมชั่น */
+        .promo-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+            border: 3px solid var(--accent-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .promo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.9), 0 0 20px var(--secondary-color);
+        }
+        
+        .promo-card h3 {
+            font-size: 2em;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .promo-card .discount-tag {
+            /* Tag ส่วนลดมุมบนขวา */
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--highlight-red);
+            color: var(--text-light);
+            padding: 8px 15px;
+            font-weight: 700;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%);
+            font-size: 1.1em;
+            letter-spacing: 1px;
+        }
+        
+        .promo-card .details {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .promo-card .promo-code {
+            display: block;
+            background-color: var(--primary-color);
+            padding: 10px;
+            margin: 15px auto;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--accent-color);
+            letter-spacing: 2px;
+            border: 1px dashed var(--accent-color);
+        }
+        
+        .promo-card .validity {
+            font-size: 0.9em;
+            color: #ccc;
+            text-align: center;
+            border-top: 1px solid #444;
+            padding-top: 10px;
+            margin-top: 15px;
+        }
+        
+        .shop-button {
+            display: block;
+            width: 100%;
+            background-color: var(--accent-color);
+            color: var(--background-dark);
+            padding: 12px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .shop-button:hover {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            transform: scale(1.02);
+        }
+
+        /* --- 3. ส่วนท้าย (Footer - สไตล์เดิม) --- */
+        .footer {
+            background-color: var(--primary-color);
+            padding: 30px 5%;
+            text-align: center;
+            border-top: 5px solid var(--secondary-color);
+            margin-top: 60px;
+        }
+
+        .footer p {
+            font-size: 1em;
+            margin: 5px 0;
+        }
+        
+        .footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 800px) {
+            .promo-hero h1 {
+                font-size: 3em;
+            }
+            .section-title {
+                font-size: 2.5em;
+            }
+        }
+        @media (max-width: 600px) {
+            .promo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">VibeXd</div>
+        <nav class="nav">
+            <a href="index.html">หน้าแรก</a>
+            <a href="products.html">สินค้าทั้งหมด</a>
+            <a href="#" class="active">โปรโมชั่น</a>
+            <a href="contact.html">ติดต่อเรา</a>
+            <a href="#">ตะกร้า (0)</a>
+        </nav>
+    </header>
+
+    <section class="promo-hero">
+        <h1>BIG DEALS! ลดใหญ่ไฟกะพริบ ✨</h1>
+        <p>พลาดไม่ได้! โอกาสทองสำหรับอัปเกรดอุปกรณ์เกมมิ่งด้วยราคาสุดพิเศษ</p>
+    </section>
+
+    <section class="promotions-list">
+        <h2 class="section-title">🔥 โปรโมชั่นที่กำลังใช้งาน</h2>
+        
+        <div class="promo-grid">
+            
+            <div class="promo-card">
+                <span class="discount-tag">ประหยัด 15%</span>
+                <h3>SET UPGRADE BUNDLE</h3>
+                <p class="details">เมื่อซื้อคีย์บอร์ด + เมาส์ + หูฟัง ครบเซ็ต รับส่วนลดทันที</p>
+                <a href="#" class="promo-code">VIBE-SET15</a>
+                <a href="products.html" class="shop-button">ช้อปเซ็ตคอมโบ 🛍️</a>
+                <p class="validity">ใช้ได้ถึง: 31 ธันวาคม 2568</p>
+            </div>
+
+            <div class="promo-card">
+                <span class="discount-tag">น่ารัก 10%</span>
+                <h3>PASTEL LOVER DISCOUNT</h3>
+                <p class="details">ส่วนลดสำหรับสินค้าสีชมพู สีขาวพาสเทล หรือสีฟ้าอ่อนเท่านั้น</p>
+                <a href="#" class="promo-code">CUTE-10PCT</a>
+                <a href="products.html?color=pastel" class="shop-button">ช้อปสีพาสเทล 💖</a>
+                <p class="validity">ใช้ได้ถึง: 20 ธันวาคม 2568</p>
+            </div>
+
+            <div class="promo-card">
+                <span class="discount-tag">คุ้มสุด!</span>
+                <h3>FREE SHIPPING FLASH</h3>
+                <p class="details">จัดส่งฟรี! เมื่อสั่งซื้อสินค้าตั้งแต่ 5,000 บาทขึ้นไป</p>
+                <a href="#" class="promo-code">FS-VIBE5000</a>
+                <a href="products.html" class="shop-button">เริ่มต้นช้อปเลย 🚀</a>
+                <p class="validity">ใช้ได้ถึง: สิ้นเดือนนี้เท่านั้น</p>
+            </div>
+            
+            <div class="promo-card">
+                <span class="discount-tag">0%</span>
+                <h3>ผ่อนสบาย 0% นาน 10 เดือน</h3>
+                <p class="details">เฉพาะสินค้าที่ร่วมรายการ ผ่านบัตรเครดิตที่กำหนด</p>
+                <a href="#" class="promo-code">ติดต่อสอบถาม</a>
+                <a href="contact.html" class="shop-button" style="background-color: var(--primary-color);">รายละเอียดเพิ่มเติม ℹ️</a>
+                <p class="validity">ติดต่อสอบถามเงื่อนไขที่แน่นอน</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>VibeXd - The Ultimate Gaming & Computer Gear.</p>
+        <p>ติดต่อเรา: <a href="mailto:contact@vibexd.com">contact@vibexd.com</a> | Line ID: @VibeXd</p>
+        <p>&copy; 2025 VibeXd. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

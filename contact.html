@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดต่อเรา - VibeXd</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Mali:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 🎨 การกำหนดตัวแปรสีหลัก */
+        :root {
+            --primary-color: #6a0dad;      /* ม่วงเข้ม - ฐานสีหลัก */
+            --secondary-color: #ff69b4;    /* ชมพู Shocking Pink - น่ารัก/โดดเด่น */
+            --accent-color: #00ffff;       /* ฟ้า Cyan - สวยงาม/ไซเบอร์ (ไฟ RGB) */
+            --background-dark: #121212;    /* พื้นหลังเข้ม - เท่ */
+            --text-light: #f4f4f4;         /* สีข้อความสว่าง */
+            --card-bg: #222222;            /* พื้นหลัง Card/Form */
+            --input-bg: #333333;           /* พื้นหลังสำหรับ Input */
+        }
+
+        /* 💻 การตั้งค่าพื้นฐาน */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header (สไตล์เดิม) --- */
+        .header {
+            background-color: var(--primary-color);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .logo {
+            font-family: 'Mali', cursive;
+            font-size: 2.8em;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-shadow: 2px 2px var(--secondary-color);
+        }
+
+        .nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 1.1em;
+            transition: color 0.3s, border-bottom 0.3s;
+            padding-bottom: 5px;
+        }
+
+        .nav a:hover, .nav a.active {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        /* --- 1. ส่วนเนื้อหาหลัก (Contact Container) --- */
+        .contact-container {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .contact-container h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            text-shadow: 2px 2px var(--primary-color);
+            text-align: center;
+        }
+        
+        .contact-container p {
+            font-size: 1.2em;
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Mali', cursive;
+        }
+
+        /* --- 2. ฟอร์มและข้อมูลติดต่อ (Grid Layout) --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* ฟอร์ม 2 ส่วน, ข้อมูล 1 ส่วน */
+            gap: 40px;
+            background-color: #1a1a1a;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--primary-color);
+        }
+        
+        /* ส่วนฟอร์ม */
+        .contact-form h2 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            border-bottom: 1px dashed var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--primary-color);
+            background-color: var(--input-bg);
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 10px var(--accent-color);
+            outline: none;
+        }
+
+        .submit-button {
+            background-color: var(--secondary-color);
+            color: var(--background-dark);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .submit-button:hover {
+            background-color: var(--accent-color);
+            transform: scale(1.02);
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+        
+        /* ส่วนข้อมูลติดต่อ (Sidebar Info) */
+        .contact-info {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid var(--accent-color);
+            height: fit-content;
+        }
+
+        .contact-info h2 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .info-item {
+            margin-bottom: 20px;
+        }
+        
+        .info-item h4 {
+            color: var(--secondary-color);
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .info-item p, .info-item a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-family: 'Mali', cursive;
+        }
+        
+        .info-item a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        /* --- 3. ส่วนท้าย (Footer - สไตล์เดิม) --- */
+        .footer {
+            background-color: var(--primary-color);
+            padding: 30px 5%;
+            text-align: center;
+            border-top: 5px solid var(--secondary-color);
+            margin-top: 60px;
+        }
+
+        .footer p {
+            font-size: 1em;
+            margin: 5px 0;
+        }
+        
+        .footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 800px) {
+            .contact-grid {
+                grid-template-columns: 1fr; /* เปลี่ยนเป็นคอลัมน์เดียว */
+            }
+            .contact-info {
+                order: -1; /* ให้ข้อมูลติดต่อขึ้นไปอยู่ด้านบนในมือถือ */
+            }
+        }
+        @media (max-width: 600px) {
+            .contact-container h1 {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">VibeXd</div>
+        <nav class="nav">
+            <a href="index.html">หน้าแรก</a>
+            <a href="products.html">สินค้าทั้งหมด</a>
+            <a href="#">โปรโมชั่น</a>
+            <a href="#" class="active">ติดต่อเรา</a>
+            <a href="#">ตะกร้า (0)</a>
+        </nav>
+    </header>
+
+    <div class="contact-container">
+        <h1>📧 ติดต่อ VibeXd</h1>
+        <p>เราพร้อมรับฟังทุกความคิดเห็น คำถาม หรือปัญหาของคุณ เพื่อยกระดับประสบการณ์การช้อปปิ้ง</p>
+
+        <div class="contact-grid">
+            
+            <section class="contact-form">
+                <h2>ส่งข้อความถึงเรา 💬</h2>
+                <form action="#" method="POST">
+                    
+                    <div class="form-group">
+                        <label for="name">ชื่อ-นามสกุล:</label>
+                        <input type="text" id="name" name="name" required placeholder="เช่น Gamer Girl/Pro Player">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">อีเมล:</label>
+                        <input type="email" id="email" name="email" required placeholder="example@vibexd.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="topic">หัวข้อที่ต้องการติดต่อ:</label>
+                        <select id="topic" name="topic" required>
+                            <option value="" disabled selected>-- เลือกหัวข้อ --</option>
+                            <option value="product">สอบถามข้อมูลสินค้า</option>
+                            <option value="warranty">การรับประกัน/คืนสินค้า</option>
+                            <option value="suggestion">ข้อเสนอแนะ</option>
+                            <option value="other">อื่น ๆ</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">ข้อความ:</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="รายละเอียดที่คุณต้องการแจ้งให้เราทราบ"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-button">ส่งข้อความ 🚀</button>
+                </form>
+            </section>
+
+            <aside class="contact-info">
+                <h2>ช่องทางอื่น ๆ</h2>
+                
+                <div class="info-item">
+                    <h4>📞 โทรศัพท์</h4>
+                    <p><a href="tel:+668x0000000">08X-000-0000</a> (จันทร์-ศุกร์, 9:00 - 18:00 น.)</p>
+                </div>
+                
+                <div class="info-item">
+                    <h4>💬 Line Official</h4>
+                    <p>Line ID: <a href="https://line.me/ti/p/@VibeXd">@VibeXd</a></p>
+                </div>
+                
+                <div class="info-item">
+                    <h4>📍 ที่ตั้งสำนักงาน (สำหรับติดต่อ/รับสินค้า)</h4>
+                    <p>อาคาร VibeX Tower, ถนนเกมมิ่ง, กรุงเทพฯ 10100</p>
+                    <p style="margin-top: 10px;">(นัดหมายล่วงหน้าก่อนเข้าพบ)</p>
+                </div>
+                
+            </aside>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>VibeXd - The Ultimate Gaming & Computer Gear.</p>
+        <p>ติดต่อเรา: <a href="mailto:contact@vibexd.com">contact@vibexd.com</a> | Line ID: @VibeXd</p>
+        <p>&copy; 2025 VibeXd. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

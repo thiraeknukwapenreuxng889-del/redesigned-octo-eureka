@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeXd - ชุดเว็บไซต์ครบวงจร (รวมทุกหน้า)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Mali:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 🎨 การกำหนดตัวแปรสีหลัก */
+        :root {
+            --primary-color: #6a0dad;      /* ม่วงเข้ม - ฐานสีหลัก */
+            --secondary-color: #ff69b4;    /* ชมพู Shocking Pink - น่ารัก/โดดเด่น */
+            --accent-color: #00ffff;       /* ฟ้า Cyan - สวยงาม/ไซเบอร์ (ไฟ RGB) */
+            --background-dark: #121212;    /* พื้นหลังเข้ม - เท่ */
+            --text-light: #f4f4f4;         /* สีข้อความสว่าง */
+            --card-bg: #222222;            /* พื้นหลัง Card */
+            --highlight-red: #ff4500;      /* สีแดงสำหรับส่วนลด/ลบสินค้า */
+        }
+
+        /* 💻 การตั้งค่าพื้นฐาน */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ---------------------------------------------------- */
+        /* --- 0. โครงสร้างการสลับหน้า (TAB SWITCHING) --- */
+        /* ---------------------------------------------------- */
+
+        /* ซ่อน Radio buttons ทั้งหมด */
+        .page-radio {
+            display: none;
+        }
+
+        /* ซ่อนหน้าเนื้อหาทั้งหมดไว้ก่อน */
+        .page-content {
+            display: none;
+            padding-top: 20px;
+        }
+
+        /* เมื่อ Radio button ถูกเลือก, ให้แสดงหน้าเนื้อหานั้นๆ */
+        #page-home:checked ~ .container #content-home,
+        #page-products:checked ~ .container #content-products,
+        #page-promotions:checked ~ .container #content-promotions,
+        #page-contact:checked ~ .container #content-contact,
+        #page-cart:checked ~ .container #content-cart {
+            display: block;
+        }
+        
+        /* สไตล์สำหรับ Nav Link (Label) */
+        .nav-label {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 1.1em;
+            padding-bottom: 5px;
+            cursor: pointer;
+            transition: color 0.3s, border-bottom 0.3s;
+            display: inline-block;
+        }
+
+        /* สไตล์เมื่อลิงก์ถูกเลือก (Active State) */
+        .page-radio:checked + .nav-label {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .nav-label:hover {
+            color: var(--secondary-color);
+        }
+
+        /* ---------------------------------------------------- */
+        /* --- 1. HEADER (เหมือนเดิม) --- */
+        /* ---------------------------------------------------- */
+        .header {
+            background-color: var(--primary-color);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid var(--secondary-color);
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Mali', cursive;
+            font-size: 2.8em;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-shadow: 2px 2px var(--secondary-color), 0 0 10px var(--accent-color);
+        }
+
+        /* ---------------------------------------------------- */
+        /* --- 2. สไตล์หน้า HOME (index) --- */
+        /* ---------------------------------------------------- */
+        .hero {
+            background: linear-gradient(135deg, var(--background-dark) 5%, #2c083b 60%, var(--primary-color) 100%);
+            padding: 100px 5%;
+            text-align: center;
+            border-bottom: 8px solid var(--accent-color);
+        }
+        .hero h1 { font-size: 4.5em; margin-bottom: 10px; color: var(--secondary-color); text-shadow: 4px 4px var(--primary-color), 0 0 15px var(--secondary-color); }
+        .hero p { font-size: 1.6em; margin-bottom: 40px; font-family: 'Mali', cursive; }
+        .cta-button { background-color: var(--accent-color); color: var(--background-dark); padding: 15px 40px; text-decoration: none; font-size: 1.4em; font-weight: 700; border-radius: 8px; display: inline-block; box-shadow: 0 0 20px var(--accent-color); transition: transform 0.3s, background-color 0.3s; }
+        .cta-button:hover { transform: scale(1.1); background-color: var(--secondary-color); color: var(--text-light); }
+        .featured-products { padding: 80px 5%; text-align: center; }
+        .section-title { font-size: 3em; margin-bottom: 50px; color: var(--accent-color); border-bottom: 4px solid var(--secondary-color); display: inline-block; padding-bottom: 10px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .product-card { background-color: var(--card-bg); padding: 25px; border-radius: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.7); border: 2px solid var(--primary-color); text-align: center; transition: transform 0.4s, box-shadow 0.4s; }
+        .product-card:hover { transform: translateY(-15px) scale(1.02); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.9), 0 0 20px var(--secondary-color); }
+        .product-card img { width: 100%; height: auto; border-radius: 8px; margin-bottom: 20px; border: 3px solid var(--accent-color); object-fit: cover; }
+        .product-card h3 { color: var(--secondary-color); margin-bottom: 8px; font-size: 1.4em; }
+        .product-card .price { font-size: 1.8em; color: var(--accent-color); font-weight: 700; display: block; }
+        .features { background-color: #1f1f1f; padding: 60px 5%; text-align: center; border-top: 1px dashed var(--secondary-color); }
+        .feature-grid { display: flex; justify-content: space-around; gap: 30px; margin-top: 30px; }
+        .feature-item { flex-basis: 30%; padding: 20px; border-radius: 10px; background-color: var(--card-bg); box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); }
+        .feature-item h4 { color: var(--secondary-color); font-size: 1.5em; margin-bottom: 10px; }
+        .feature-item span { font-size: 2.5em; color: var(--accent-color); display: block; margin-bottom: 10px; }
+
+
+        /* ---------------------------------------------------- */
+        /* --- 3. สไตล์หน้า PRODUCTS --- */
+        /* ---------------------------------------------------- */
+        .main-container { display: flex; padding: 40px 5%; gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .sidebar-filter { width: 280px; flex-shrink: 0; background-color: var(--card-bg); padding: 25px; border-radius: 10px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); border-left: 4px solid var(--accent-color); height: fit-content; }
+        .sidebar-filter h3 { color: var(--secondary-color); margin-top: 0; margin-bottom: 25px; border-bottom: 2px dashed var(--primary-color); padding-bottom: 10px; font-size: 1.8em; }
+        .filter-group { margin-bottom: 30px; }
+        .filter-group h4 { display: block; margin-bottom: 15px; color: var(--accent-color); font-size: 1.3em; font-weight: 700; }
+        .filter-group label { display: block; margin-bottom: 10px; cursor: pointer; font-family: 'Mali', cursive; }
+        .product-content { flex-grow: 1; }
+        .product-content h1 { font-size: 3.5em; margin-bottom: 30px; color: var(--accent-color); text-shadow: 2px 2px var(--primary-color); }
+        .sort-options { text-align: right; margin-bottom: 20px; }
+        .add-to-cart { background-color: var(--secondary-color); color: var(--background-dark); padding: 10px 25px; font-size: 1.1em; font-weight: 700; border-radius: 8px; transition: background-color 0.3s, transform 0.2s; border: none; cursor: pointer; }
+        .add-to-cart:hover { background-color: var(--accent-color); transform: scale(1.05); }
+
+        /* ---------------------------------------------------- */
+        /* --- 4. สไตล์หน้า PROMOTIONS --- */
+        /* ---------------------------------------------------- */
+        .promo-hero { background: linear-gradient(45deg, #1f0530, var(--primary-color), #3c0c5a); padding: 80px 5%; text-align: center; border-bottom: 5px solid var(--highlight-red); }
+        .promo-hero h1 { font-size: 4em; margin-bottom: 10px; color: var(--secondary-color); text-shadow: 3px 3px var(--highlight-red), 0 0 10px var(--accent-color); }
+        .promotions-list { padding: 60px 5%; max-width: 1200px; margin: 0 auto; }
+        .promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        .promo-card { background-color: var(--card-bg); padding: 30px; border-radius: 15px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.7); border: 3px solid var(--accent-color); position: relative; transition: transform 0.3s; }
+        .promo-card:hover { transform: translateY(-10px); }
+        .promo-card h3 { font-size: 2em; color: var(--secondary-color); text-align: center; }
+        .promo-card .discount-tag { position: absolute; top: 0; right: 0; background-color: var(--highlight-red); color: var(--text-light); padding: 8px 15px; font-weight: 700; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%); font-size: 1.1em; }
+        .promo-card .promo-code { display: block; background-color: var(--primary-color); padding: 10px; margin: 15px auto; border-radius: 5px; text-align: center; font-size: 1.4em; font-weight: 700; color: var(--accent-color); letter-spacing: 2px; border: 1px dashed var(--accent-color); }
+        .shop-button { display: block; width: 100%; background-color: var(--accent-color); color: var(--background-dark); padding: 12px; font-size: 1.2em; font-weight: 700; border-radius: 8px; margin-top: 20px; transition: background-color 0.3s; }
+        .shop-button:hover { background-color: var(--secondary-color); color: var(--text-light); }
+
+        /* ---------------------------------------------------- */
+        /* --- 5. สไตล์หน้า CONTACT --- */
+        /* ---------------------------------------------------- */
+        .contact-container { padding: 60px 5%; max-width: 1200px; margin: 0 auto; }
+        .contact-container h1 { font-size: 3.5em; color: var(--accent-color); text-align: center; }
+        .contact-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; background-color: #1a1a1a; padding: 30px; border-radius: 15px; border: 2px solid var(--primary-color); }
+        .contact-form h2 { color: var(--secondary-color); margin-bottom: 20px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { color: var(--accent-color); font-weight: 700; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--primary-color); background-color: #333333; color: var(--text-light); font-family: inherit; }
+        .submit-button { background-color: var(--secondary-color); color: var(--background-dark); padding: 12px 30px; font-size: 1.2em; font-weight: 700; border-radius: 8px; width: 100%; margin-top: 10px; transition: background-color 0.3s; }
+        .submit-button:hover { background-color: var(--accent-color); }
+        .contact-info { background-color: var(--card-bg); padding: 25px; border-radius: 10px; border: 1px solid var(--accent-color); }
+        .contact-info h2 { color: var(--accent-color); margin-bottom: 20px; }
+
+        /* ---------------------------------------------------- */
+        /* --- 6. สไตล์หน้า CART --- */
+        /* ---------------------------------------------------- */
+        .cart-container { padding: 60px 5%; max-width: 1200px; margin: 0 auto; }
+        .cart-container h1 { font-size: 3.5em; color: var(--secondary-color); text-align: center; }
+        .cart-grid { display: grid; grid-template-columns: 3fr 1fr; gap: 40px; }
+        .cart-items { background-color: #1a1a1a; padding: 20px; border-radius: 10px; }
+        .cart-item { display: flex; align-items: center; padding: 15px 0; border-bottom: 1px dashed var(--card-bg); }
+        .item-image img { width: 100px; height: 100px; object-fit: cover; border-radius: 8px; border: 2px solid var(--accent-color); margin-right: 15px; }
+        .item-details { flex-grow: 1; }
+        .item-details h3 { color: var(--accent-color); font-size: 1.2em; }
+        .item-quantity input { width: 60px; padding: 8px; border-radius: 5px; background-color: var(--card-bg); color: var(--text-light); text-align: center; margin: 0 15px; }
+        .item-price { font-size: 1.3em; font-weight: 700; color: var(--secondary-color); width: 120px; text-align: right; }
+        .remove-item { background: none; border: none; color: var(--highlight-red); font-size: 1.5em; cursor: pointer; }
+        .cart-summary { background-color: var(--card-bg); padding: 25px; border-radius: 10px; border: 3px solid var(--accent-color); height: fit-content; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 15px; }
+        .summary-row.total { font-size: 1.5em; font-weight: 700; color: var(--secondary-color); border-top: 2px solid var(--secondary-color); padding-top: 15px; }
+        .checkout-button { display: block; width: 100%; background-color: var(--secondary-color); color: var(--background-dark); padding: 15px; font-size: 1.3em; font-weight: 700; border-radius: 8px; margin-top: 20px; transition: background-color 0.3s; }
+        .checkout-button:hover { background-color: var(--accent-color); }
+
+        /* ---------------------------------------------------- */
+        /* --- 7. FOOTER (เหมือนเดิม) --- */
+        /* ---------------------------------------------------- */
+        .footer {
+            background-color: var(--primary-color);
+            padding: 30px 5%;
+            text-align: center;
+            border-top: 5px solid var(--secondary-color);
+            margin-top: 60px;
+        }
+        .footer p { font-size: 1em; margin: 5px 0; }
+        .footer a { color: var(--accent-color); text-decoration: none; }
+        
+        /* Media Queries (Responsive) */
+        @media (max-width: 900px) {
+            .cart-grid, .contact-grid { grid-template-columns: 1fr; }
+            .sidebar-filter { width: 100%; }
+        }
+        @media (max-width: 768px) {
+            .header { flex-direction: column; }
+            .nav { margin-top: 10px; }
+            .nav-label { margin: 0 5px; }
+            .hero h1 { font-size: 3em; }
+            .feature-grid { flex-direction: column; }
+            .cart-summary { order: -1; }
+        }
+    </style>
+</head>
+<body>
+    
+    <input type="radio" id="page-home" name="page-switch" class="page-radio" checked>
+    <input type="radio" id="page-products" name="page-switch" class="page-radio">
+    <input type="radio" id="page-promotions" name="page-switch" class="page-radio">
+    <input type="radio" id="page-contact" name="page-switch" class="page-radio">
+    <input type="radio" id="page-cart" name="page-switch" class="page-radio">
+
+    <header class="header">
+        <div class="logo">VibeXd</div>
+        <nav class="nav">
+            <label for="page-home" class="nav-label">หน้าแรก</label>
+            <label for="page-products" class="nav-label">สินค้าทั้งหมด</label>
+            <label for="page-promotions" class="nav-label">โปรโมชั่น</label>
+            <label for="page-contact" class="nav-label">ติดต่อเรา</label>
+            <label for="page-cart" class="nav-label">ตะกร้า (2)</label>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <section class="page-content" id="content-home">
+            <section class="hero">
+                <h1>LEVEL UP YOUR GEAR!</h1>
+                <p>ยกระดับการเล่นเกมและการทำงานของคุณด้วยอุปกรณ์พรีเมียม <br> สวยงาม น่ารัก และเท่ ครบทุกสไตล์ที่คุณต้องการ</p>
+                <label for="page-products" class="cta-button">ช้อปสินค้ามาใหม่ 🔥</label>
+            </section>
+
+            <section class="featured-products">
+                <h2 class="section-title">✨ สินค้าสุดปังประจำสัปดาห์</h2>
+                <div class="product-grid">
+                    <div class="product-card"> <img src="placeholder-keyboard-cyber.jpg" alt="Keyboard"> <h3>VibeX K-9000 Cyber Edition</h3> <p>คีย์บอร์ด Mechanical Full-size โทนดำ-ฟ้า</p> <div class="price">5,990 บาท</div> </div>
+                    <div class="product-card"> <img src="placeholder-mouse-pastel.jpg" alt="Mouse"> <h3>เมาส์ VibeX Pastel Pink Wireless</h3> <p>เมาส์น้ำหนักเบา สีชมพูพาสเทล</p> <div class="price">2,490 บาท</div> </div>
+                    <div class="product-card"> <img src="placeholder-headset-rgb.jpg" alt="Headset"> <h3>หูฟัง VibeX Chroma 7.1</h3> <p>เสียงคมชัด พร้อมไฟ RGB Dynamic</p> <div class="price">4,150 บาท</div> </div>
+                    <div class="product-card"> <img src="placeholder-monitor-ultra.jpg" alt="Monitor"> <h3>จอ Monitor VibeX Ultrawide Pro</h3> <p>จอโค้ง Ultrawide 165Hz</p> <div class="price">22,900 บาท</div> </div>
+                </div>
+                <label for="page-products" class="cta-button" style="margin-top: 50px; background-color: var(--primary-color); border: 2px solid var(--accent-color);">ดูสินค้าทั้งหมด 🛍️</label>
+            </section>
+            
+            <section class="features">
+                <h2 class="section-title" style="margin-bottom: 40px;">👍 ทำไมต้อง VibeXd?</h2>
+                <div class="feature-grid">
+                    <div class="feature-item"> <span>💖</span> <h4>สไตล์ไม่ซ้ำใคร</h4> <p>คัดเลือกอุปกรณ์ที่ผสมผสานความเท่และความน่ารักทันสมัย</p> </div>
+                    <div class="feature-item"> <span>⚡</span> <h4>คุณภาพระดับเทพ</h4> <p>สินค้าทุกชิ้นรับประกันประสิทธิภาพและความทนทาน</p> </div>
+                    <div class="feature-item"> <span>🔒</span> <h4>รับประกันความสบายใจ</h4> <p>บริการหลังการขายที่เป็นมิตร พร้อมการรับประกัน</p> </div>
+                </div>
+            </section>
+        </section>
+
+        <section class="page-content" id="content-products">
+            <div class="main-container">
+                <aside class="sidebar-filter">
+                    <h3>กรองสินค้า 🔍</h3>
+                    <div class="filter-group"> <h4>หมวดหมู่ 🏷️</h4> <label><input type="checkbox"> คีย์บอร์ด</label> <label><input type="checkbox"> เมาส์</label> </div>
+                    <div class="filter-group"> <h4>สีที่ชอบ 💖</h4> <label><input type="checkbox"> ชมพู (น่ารัก)</label> <label><input type="checkbox"> ดำ (เท่)</label> </div>
+                </aside>
+                <main class="product-content">
+                    <h1>🖱️ อุปกรณ์ทั้งหมดสำหรับชาว VibeXd</h1>
+                    <div class="sort-options"> <label for="sort">เรียงตาม:</label> <select id="sort"> <option>มาใหม่ล่าสุด</option> <option>ราคา: น้อยไปมาก</option> </select> </div>
+                    <div class="product-grid">
+                        <div class="product-card"> <img src="placeholder-keyboard-pro.jpg" alt="Keyboard"> <span class="category">คีย์บอร์ด</span> <h3>VibeX Mechanical Pro</h3> <div class="price">7,200 บาท</div> <button class="add-to-cart">หยิบใส่ตะกร้า</button> </div>
+                        <div class="product-card"> <img src="placeholder-mouse-pink.jpg" alt="Mouse"> <span class="category">เมาส์</span> <h3>เมาส์ VibeX Cute Bunny</h3> <div class="price">2,550 บาท</div> <button class="add-to-cart">หยิบใส่ตะกร้า</button> </div>
+                        <div class="product-card"> <img src="placeholder-headset-purple.jpg" alt="Headset"> <span class="category">หูฟัง</span> <h3>หูฟัง VibeX Space Purple</h3> <div class="price">4,100 บาท</div> <button class="add-to-cart">หยิบใส่ตะกร้า</button> </div>
+                        <div class="product-card"> <img src="placeholder-monitor-curved.jpg" alt="Monitor"> <span class="category">จอภาพ</span> <h3>จอโค้ง VibeX 32" QHD</h3> <div class="price">15,900 บาท</div> <button class="add-to-cart">หยิบใส่ตะกร้า</button> </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+        <section class="page-content" id="content-promotions">
+            <section class="promo-hero"> <h1>BIG DEALS! ลดใหญ่ไฟกะพริบ ✨</h1> <p>พลาดไม่ได้! โอกาสทองสำหรับอัปเกรดอุปกรณ์เกมมิ่งด้วยราคาสุดพิเศษ</p> </section>
+            <section class="promotions-list">
+                <h2 class="section-title">🔥 โปรโมชั่นที่กำลังใช้งาน</h2>
+                <div class="promo-grid">
+                    <div class="promo-card"> <span class="discount-tag">ประหยัด 15%</span> <h3>SET UPGRADE BUNDLE</h3> <p class="details">เมื่อซื้อคีย์บอร์ด + เมาส์ + หูฟัง ครบเซ็ต รับส่วนลดทันที</p> <div class="promo-code">VIBE-SET15</div> <label for="page-products" class="shop-button">ช้อปเซ็ตคอมโบ 🛍️</label> <p class="validity">ใช้ได้ถึง: 31 ธ.ค. 2568</p> </div>
+                    <div class="promo-card"> <span class="discount-tag">น่ารัก 10%</span> <h3>PASTEL LOVER DISCOUNT</h3> <p class="details">ส่วนลดสำหรับสินค้าสีชมพู สีขาวพาสเทล</p> <div class="promo-code">CUTE-10PCT</div> <label for="page-products" class="shop-button">ช้อปสีพาสเทล 💖</label> <p class="validity">ใช้ได้ถึง: 20 ธ.ค. 2568</p> </div>
+                </div>
+            </section>
+        </section>
+
+        <section class="page-content" id="content-contact">
+            <div class="contact-container">
+                <h1>📧 ติดต่อ VibeXd</h1>
+                <p>เราพร้อมรับฟังทุกความคิดเห็น คำถาม หรือปัญหาของคุณ</p>
+                <div class="contact-grid">
+                    <section class="contact-form">
+                        <h2>ส่งข้อความถึงเรา 💬</h2>
+                        <form onsubmit="alert('ส่งข้อความเรียบร้อยแล้ว!'); return false;">
+                            <div class="form-group"> <label>ชื่อ-นามสกุล:</label> <input type="text" required> </div>
+                            <div class="form-group"> <label>อีเมล:</label> <input type="email" required> </div>
+                            <div class="form-group"> <label>ข้อความ:</label> <textarea rows="5" required></textarea> </div>
+                            <button type="submit" class="submit-button">ส่งข้อความ 🚀</button>
+                        </form>
+                    </section>
+                    <aside class="contact-info">
+                        <h2>ช่องทางอื่น ๆ</h2>
+                        <div class="info-item"> <h4>📞 โทรศัพท์</h4> <p>08X-000-0000</p> </div>
+                        <div class="info-item"> <h4>💬 Line Official</h4> <p>Line ID: @VibeXd</p> </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-content" id="content-cart">
+            <div class="cart-container">
+                <h1>🛒 ตะกร้าสินค้าของคุณ</h1>
+                <div class="cart-grid">
+                    <section class="cart-items">
+                        <div class="cart-item">
+                            <div class="item-image"> <img src="placeholder-keyboard-pro.jpg" alt="Keyboard"> </div>
+                            <div class="item-details"> <h3>VibeX Mechanical Pro</h3> <p>คีย์บอร์ด | สี: ดำ/ฟ้า</p> </div>
+                            <div class="item-quantity"> <label>จำนวน:</label> <input type="number" value="1" min="1"> </div>
+                            <div class="item-price">7,200 บาท</div>
+                            <button class="remove-item">❌</button>
+                        </div>
+                        <div class="cart-item">
+                            <div class="item-image"> <img src="placeholder-mouse-pink.jpg" alt="Mouse"> </div>
+                            <div class="item-details"> <h3>เมาส์ VibeX Cute Bunny</h3> <p>เมาส์ | สี: ชมพู</p> </div>
+                            <div class="item-quantity"> <label>จำนวน:</label> <input type="number" value="1" min="1"> </div>
+                            <div class="item-price">2,550 บาท</div>
+                            <button class="remove-item">❌</button>
+                        </div>
+                    </section>
+                    <aside class="cart-summary">
+                        <h2>สรุปยอดชำระ</h2>
+                        <div class="summary-row"> <span>ยอดรวมสินค้า:</span> <span>9,750 บาท</span> </div>
+                        <div class="summary-row"> <span>ค่าจัดส่ง:</span> <span>ฟรี!</span> </div>
+                        <div class="summary-row"> <span>ส่วนลด (ถ้ามี):</span> <span style="color: var(--highlight-red);">- 0 บาท</span> </div>
+                        <div class="summary-row total"> <span>รวมทั้งสิ้น:</span> <span>9,750 บาท</span> </div>
+                        <a href="#" class="checkout-button">ดำเนินการชำระเงินต่อ 💰</a>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        <p>VibeXd - The Ultimate Gaming & Computer Gear.</p>
+        <p>ติดต่อเรา: <a href="mailto:contact@vibexd.com">contact@vibexd.com</a> | Line ID: @VibeXd</p>
+        <p>&copy; 2025 VibeXd. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
